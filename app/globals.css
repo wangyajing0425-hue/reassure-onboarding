@@ -1,21 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  /* ReaSure palette */
+  --rs-sand: #ddacb1;
+  --rs-rose: #d3959b;
+  --rs-stone: #f5f5f4;
+  --rs-ink: #737373;
+  --rs-coral: #f38181;
+
+  --background: var(--rs-stone);
   --foreground: #171717;
+  --card: #ffffff;
+  --border: color-mix(in oklab, var(--rs-ink) 25%, transparent);
+  --muted: color-mix(in oklab, var(--rs-ink) 16%, transparent);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+
+  --color-rs-sand: var(--rs-sand);
+  --color-rs-rose: var(--rs-rose);
+  --color-rs-stone: var(--rs-stone);
+  --color-rs-ink: var(--rs-ink);
+  --color-rs-coral: var(--rs-coral);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #0b0b0b;
     --foreground: #ededed;
+    --card: #111111;
+    --border: color-mix(in oklab, #ffffff 18%, transparent);
+    --muted: color-mix(in oklab, #ffffff 10%, transparent);
   }
 }
 
@@ -23,4 +45,8 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--rs-sand) 55%, white);
 }
