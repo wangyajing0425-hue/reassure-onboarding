@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ReaSure (prototype)
 
-## Getting Started
+A Next.js UI prototype for onboarding, safe zones, check-ins, trusted contacts, and SOS flows. All data is mock/local—no backend or API keys required.
 
-First, run the development server:
+## Requirements
+
+- **Node.js** 20.9+ (matches [Vercel’s default](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions) for current Next.js)
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) (the app redirects to `/onboarding`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build   # production build
+npm run start   # run production build locally
+npm run lint    # ESLint
+```
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push this repo to GitHub/GitLab/Bitbucket (or import a local project with the Vercel CLI).
+2. [Create a new Vercel project](https://vercel.com/new) and import the repository.
+3. Use the defaults: **Framework Preset: Next.js**, **Build Command:** `next build`, **Output:** Next.js default.
+4. **Environment variables:** none required for this prototype.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+After deploy, share the production URL (e.g. `https://your-project.vercel.app`). Optional: add a [custom domain](https://vercel.com/docs/domains/working-with-domains) in the Vercel project settings.

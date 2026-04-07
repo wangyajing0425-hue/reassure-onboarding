@@ -9,9 +9,13 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    "**/.next/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local tooling / nested worktrees (must not be linted as app code)
+    ".claude/**",
+    ".claire/**",
   ]),
 ]);
 

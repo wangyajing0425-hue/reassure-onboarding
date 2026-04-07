@@ -16,14 +16,12 @@ const initialTags = [
   "📍 New Place",
 ];
 
-type Level = "safe" | "attention" | "emergency";
-
 export default function CheckInPage() {
   const router = useRouter();
+  const photoInputId = React.useId();
   const [tags, setTags] = React.useState<string[]>(initialTags);
   const [selectedTag, setSelectedTag] = React.useState<string>(initialTags[0]);
   const [tagDraft, setTagDraft] = React.useState("");
-  const [level, setLevel] = React.useState<Level>("safe");
   const [shareApproxArea, setShareApproxArea] = React.useState(false);
   const [noteText, setNoteText] = React.useState("");
   const [photoFileName, setPhotoFileName] = React.useState<string | null>(null);
@@ -35,11 +33,13 @@ export default function CheckInPage() {
   };
 
   const removeTag = (t: string) => {
-    setTags((xs) => xs.filter((x) => x !== t));
-    if (selectedTag === t) {
-      const next = tags.filter((x) => x !== t)[0] || "";
-      setSelectedTag(next);
-    }
+    setTags((xs) => {
+      const next = xs.filter((x) => x !== t);
+      if (selectedTag === t) {
+        setSelectedTag(next[0] ?? "");
+      }
+      return next;
+    });
   };
 
   const addTag = () => {
@@ -54,7 +54,7 @@ export default function CheckInPage() {
     setTagDraft("");
   };
 
-  const canSend = selectedIds.length > 0 && !!selectedTag;
+  const canSend = selectedIds.length > 0;
 
   return (
     <div className="min-h-screen bg-background pb-28">
@@ -114,42 +114,6 @@ export default function CheckInPage() {
           </div>
         </div>
 
-        <div className="mt-4 grid gap-3">
-          <button
-            type="button"
-            onClick={() => setLevel("safe")}
-            className={`rounded-2xl p-4 text-left shadow-sm ring-1 ${
-              level === "safe"
-                ? "bg-green-50 ring-green-200"
-                : "bg-card ring-border"
-            }`}
-          >
-            <div className="text-sm font-semibold tracking-tight">✅ Safe</div>
-          </button>
-          <button
-            type="button"
-            onClick={() => setLevel("attention")}
-            className={`rounded-2xl p-4 text-left shadow-sm ring-1 ${
-              level === "attention"
-                ? "bg-orange-50 ring-orange-200"
-                : "bg-card ring-border"
-            }`}
-          >
-            <div className="text-sm font-semibold tracking-tight">⚠️ Need Attention</div>
-          </button>
-          <button
-            type="button"
-            onClick={() => setLevel("emergency")}
-            className={`rounded-2xl p-4 text-left shadow-sm ring-1 ${
-              level === "emergency"
-                ? "bg-red-50 ring-red-200"
-                : "bg-card ring-border"
-            }`}
-          >
-            <div className="text-sm font-semibold tracking-tight">🆘 Emergency</div>
-          </button>
-        </div>
-
         <div className="mt-4">
           <Card>
             <CardBody className="p-4">
@@ -187,13 +151,21 @@ export default function CheckInPage() {
                   </div>
                   <div className="mt-2">
                     <input
+                      id={photoInputId}
                       type="file"
                       accept="image/*"
+                      className="sr-only"
                       onChange={(e) => {
                         const file = e.target.files?.[0] || null;
                         setPhotoFileName(file ? file.name : null);
                       }}
                     />
+                    <label
+                      htmlFor={photoInputId}
+                      className="inline-flex cursor-pointer rounded-2xl bg-background px-4 py-2 text-sm font-semibold tracking-tight ring-1 ring-border"
+                    >
+                      Choose photo
+                    </label>
                   </div>
                   {photoFileName ? (
                     <div className="mt-2 text-xs font-semibold text-gray-600">
@@ -265,9 +237,11 @@ export default function CheckInPage() {
           {sent ? (
             <div className="mt-3 rounded-2xl bg-green-50 px-4 py-3 text-sm font-semibold tracking-tight text-green-700 ring-1 ring-green-200">
               ✓ Sent
-              <span className="ml-2 text-xs font-semibold text-green-700/80">
-                ({selectedTag})
-              </span>
+              {selectedTag ? (
+                <span className="ml-2 text-xs font-semibold text-green-700/80">
+                  ({selectedTag})
+                </span>
+              ) : null}
             </div>
           ) : null}
         </div>
@@ -277,4 +251,3 @@ export default function CheckInPage() {
     </div>
   );
 }
-

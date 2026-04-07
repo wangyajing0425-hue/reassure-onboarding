@@ -20,6 +20,10 @@
 # production
 /build
 
+# local IDE / nested worktrees (keep repo root app-only for sharing)
+.claude/
+.claire/
+
 # misc
 .DS_Store
 *.pem
