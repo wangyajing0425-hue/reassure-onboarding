@@ -6,6 +6,7 @@ import { StepDots } from "../components/StepDots";
 import { Button } from "../../components/ui/Button";
 import { Card, CardBody } from "../../components/ui/Card";
 import { Input, Label } from "../../components/ui/Field";
+import { Toggle } from "../../components/ui/Toggle";
 import { geocodeAddress } from "../../lib/geocode";
 
 const presets = [
@@ -24,6 +25,7 @@ type SafeZone = {
   address: string;
   lat: number;
   lng: number;
+  autoCheckIn: boolean;
 };
 
 function getPresetByKey(key: string) {
@@ -47,6 +49,7 @@ export default function OnboardingSafeZonePage() {
   const [addressText, setAddressText] = React.useState("");
   const [addressError, setAddressError] = React.useState<string | null>(null);
   const [geo, setGeo] = React.useState<GeoState>({ status: "idle" });
+  const [autoCheckIn, setAutoCheckIn] = React.useState(true);
 
   const currentPreset = labelKey ? getPresetByKey(labelKey) : null;
 
@@ -99,6 +102,7 @@ export default function OnboardingSafeZonePage() {
     setAddressText("");
     setAddressError(null);
     setGeo({ status: "idle" });
+    setAutoCheckIn(true);
   };
 
   React.useEffect(() => {
@@ -134,6 +138,7 @@ export default function OnboardingSafeZonePage() {
       address: geo.verifiedAddress,
       lat: geo.lat,
       lng: geo.lng,
+      autoCheckIn,
     };
 
     setSafeZones((zs) => [...zs, next]);
@@ -176,6 +181,9 @@ export default function OnboardingSafeZonePage() {
                           {z.icon} {z.label}
                         </div>
                         <div className="truncate text-xs text-gray-600">{z.address}</div>
+                        <div className="mt-0.5 text-xs text-gray-500">
+                          Auto Check-In: {z.autoCheckIn ? "On" : "Off"}
+                        </div>
                       </div>
                       <div className="shrink-0 text-xs font-semibold text-gray-500">✓</div>
                     </div>
@@ -308,6 +316,16 @@ export default function OnboardingSafeZonePage() {
                         </div>
                       )}
                     </div>
+
+                    {geo.status === "ok" ? (
+                      <Toggle
+                        checked={autoCheckIn}
+                        onChange={setAutoCheckIn}
+                        disabled={atMax}
+                        label="Enable Auto Check-In"
+                        description="Automatically mark you as Safe when you enter this zone."
+                      />
+                    ) : null}
 
                     <Button
                       className="w-full"
